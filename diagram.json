@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "author": "Smart Greenhouse Team",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-pi-pico-2", "id": "pico", "top": 0, "left": 0, "attrs": {} },
+    {
+      "type": "wokwi-ntc-temperature-sensor",
+      "id": "ntc1",
+      "top": -141.4,
+      "left": -202.2,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd1",
+      "top": -224,
+      "left": -61.6,
+      "attrs": { "pins": "i2c" }
+    },
+    {
+      "type": "wokwi-membrane-keypad",
+      "id": "keypad1",
+      "top": -222.8,
+      "left": 245.6,
+      "attrs": {}
+    },
+    { "type": "wokwi-servo", "id": "servo1", "top": 180.4, "left": 163.2, "attrs": {} },
+    {
+      "type": "wokwi-rgb-led",
+      "id": "rgb1",
+      "top": -72.8,
+      "left": 212.3,
+      "attrs": { "common": "cathode" }
+    },
+    { "type": "wokwi-resistor", "id": "r1", "top": -40, "left": 130, "attrs": { "value": "330" } },
+    { "type": "wokwi-resistor", "id": "r2", "top": -20, "left": 130, "attrs": { "value": "330" } },
+    { "type": "wokwi-resistor", "id": "r3", "top": 0, "left": 130, "attrs": { "value": "330" } },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_open",
+      "top": 180,
+      "left": -120,
+      "attrs": { "color": "green", "label": "Open Limit" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_close",
+      "top": 240,
+      "left": -120,
+      "attrs": { "color": "red", "label": "Close Limit" }
+    }
+  ],
+  "connections": [
+    [ "ntc1:GND", "pico:GND.1", "black", [ "v0" ] ],
+    [ "ntc1:VCC", "pico:3V3", "red", [ "v0" ] ],
+    [ "ntc1:OUT", "pico:GP26", "green", [ "v0" ] ],
+    [ "lcd1:GND", "pico:GND.2", "black", [ "v0" ] ],
+    [ "lcd1:VCC", "pico:VBUS", "red", [ "v0" ] ],
+    [ "lcd1:SDA", "pico:GP0", "blue", [ "v0" ] ],
+    [ "lcd1:SCL", "pico:GP1", "yellow", [ "v0" ] ],
+    [ "keypad1:R1", "pico:GP2", "green", [ "v0" ] ],
+    [ "keypad1:R2", "pico:GP3", "green", [ "v0" ] ],
+    [ "keypad1:R3", "pico:GP4", "green", [ "v0" ] ],
+    [ "keypad1:R4", "pico:GP5", "green", [ "v0" ] ],
+    [ "keypad1:C1", "pico:GP6", "purple", [ "v0" ] ],
+    [ "keypad1:C2", "pico:GP7", "purple", [ "v0" ] ],
+    [ "keypad1:C3", "pico:GP8", "purple", [ "v0" ] ],
+    [ "keypad1:C4", "pico:GP9", "purple", [ "v0" ] ],
+    [ "servo1:GND", "pico:GND.8", "black", [ "v0" ] ],
+    [ "servo1:V+Port", "pico:VBUS", "red", [ "v0" ] ],
+    [ "servo1:PWM", "pico:GP15", "orange", [ "v0" ] ],
+    [ "rgb1:COM", "pico:GND.3", "black", [ "v0" ] ],
+    [ "pico:GP10", "r1:1", "red", [ "v0" ] ],
+    [ "r1:2", "rgb1:R", "red", [ "v0" ] ],
+    [ "pico:GP11", "r2:1", "green", [ "v0" ] ],
+    [ "r2:2", "rgb1:G", "green", [ "v0" ] ],
+    [ "pico:GP12", "r3:1", "blue", [ "v0" ] ],
+    [ "r3:2", "rgb1:B", "blue", [ "v0" ] ],
+    [ "btn_open:1.l", "pico:GP14", "green", [ "v0" ] ],
+    [ "btn_open:2.l", "pico:GND.4", "black", [ "v0" ] ],
+    [ "btn_close:1.l", "pico:GP13", "red", [ "v0" ] ],
+    [ "btn_close:2.l", "pico:GND.5", "black", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}
